@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenCode Task Ideas — Heavy Frontend, 3D, SaaS Builds from X Research</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#050508;--surface:#0d0d14;--card:#13131f;--card2:#1a1a2e;--accent:#00d4ff;--accent2:#7c3aed;--accent3:#f59e0b;--accent4:#10b981;--text:#e2e8f0;--text2:#94a3b8;--text3:#64748b}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.7}
+
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:2rem}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 40%,rgba(124,58,237,0.12) 0%,transparent 50%),radial-gradient(circle at 70% 60%,rgba(0,212,255,0.12) 0%,transparent 50%);animation:rotate 20s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.hero-content{text-align:center;z-index:1;max-width:1000px}
+.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:fadeUp 1s ease-out;line-height:1.1;margin-bottom:1rem}
+.hero .sub{font-size:clamp(1rem,2.5vw,1.4rem);color:var(--text2);font-weight:300;animation:fadeUp 1s ease-out 0.2s both;margin-bottom:1.5rem}
+.hero .stats{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;animation:fadeUp 1s ease-out 0.4s both}
+.hero .stat{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:1rem 1.5rem}
+.hero .stat .n{font-size:1.8rem;font-weight:800;color:var(--accent)}
+.hero .stat .l{font-size:0.8rem;color:var(--text3)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(5,5,8,0.9);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.05);padding:0.6rem 2rem;display:flex;gap:0.4rem;overflow-x:auto;justify-content:center}
+nav a{color:var(--text3);text-decoration:none;font-size:0.75rem;font-weight:500;padding:0.4rem 0.8rem;border-radius:6px;white-space:nowrap;transition:all 0.3s}
+nav a:hover{color:var(--accent);background:rgba(0,212,255,0.08)}
+
+section{max-width:1200px;margin:0 auto;padding:4rem 2rem}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin-bottom:0.5rem}
+.sub2{color:var(--text2);font-size:1rem;margin-bottom:2.5rem;max-width:700px}
+
+.card{background:var(--card);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:1.75rem;margin-bottom:1.25rem;transition:all 0.4s;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:0;transition:opacity 0.4s}
+.card:hover{transform:translateY(-3px);box-shadow:0 0 30px rgba(0,212,255,0.1);border-color:rgba(0,212,255,0.15)}
+.card:hover::before{opacity:1}
+.card h3{font-size:1.15rem;font-weight:700;margin-bottom:0.5rem;display:flex;align-items:center;gap:0.5rem}
+.card p,.card ul{color:var(--text2);font-size:0.9rem}
+.card ul{list-style:none;padding:0}
+.card ul li{padding:0.3rem 0;padding-left:1.2rem;position:relative}
+.card ul li::before{content:'→';position:absolute;left:0;color:var(--accent);font-weight:700}
+
+.tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin:0.75rem 0}
+.tag{font-size:0.7rem;padding:0.2rem 0.6rem;border-radius:16px;font-weight:500}
+.tag-cyan{background:rgba(0,212,255,0.12);color:var(--accent);border:1px solid rgba(0,212,255,0.25)}
+.tag-purple{background:rgba(124,58,237,0.12);color:var(--accent2);border:1px solid rgba(124,58,237,0.25)}
+.tag-green{background:rgba(16,185,129,0.12);color:var(--accent4);border:1px solid rgba(16,185,129,0.25)}
+.tag-yellow{background:rgba(245,158,11,0.12);color:var(--accent3);border:1px solid rgba(245,158,11,0.25)}
+.tag-red{background:rgba(239,68,68,0.12);color:#ef4444;border:1px solid rgba(239,68,68,0.25)}
+
+.difficulty{display:inline-flex;align-items:center;gap:0.3rem;font-size:0.75rem;font-weight:600;margin-top:0.5rem}
+.diff-5{color:#ef4444}.diff-4{color:var(--accent3)}.diff-3{color:var(--accent4)}
+
+.prompt-box{background:var(--surface);border:1px solid rgba(0,212,255,0.15);border-radius:10px;padding:1.25rem;margin-top:1rem;font-size:0.85rem;color:var(--text2);font-family:'Fira Code',monospace,inherit;line-height:1.6;position:relative;cursor:pointer;transition:all 0.3s}
+.prompt-box:hover{border-color:var(--accent);box-shadow:0 0 20px rgba(0,212,255,0.08)}
+.prompt-box::after{content:'📋 Click to copy';position:absolute;top:0.5rem;right:0.75rem;font-size:0.65rem;color:var(--text3);font-family:'Inter',sans-serif}
+.prompt-box.copied::after{content:'✅ Copied!';color:var(--accent4)}
+
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(0,212,255,0.2),transparent);margin:3rem 0}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.25rem}
+@media(max-width:900px){.three-col{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}}
+
+.source{font-size:0.7rem;color:var(--text3);margin-top:0.75rem;display:flex;align-items:center;gap:0.5rem}
+.source a{color:var(--accent);text-decoration:none}
+
+.reveal{opacity:0;transform:translateY(30px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+.badge{position:absolute;top:1rem;right:1rem;font-size:0.65rem;font-weight:700;padding:0.2rem 0.6rem;border-radius:12px}
+.badge-hot{background:rgba(239,68,68,0.2);color:#ef4444;border:1px solid rgba(239,68,68,0.3)}
+.badge-new{background:rgba(0,212,255,0.2);color:var(--accent);border:1px solid rgba(0,212,255,0.3)}
+
+footer{text-align:center;padding:3rem 2rem;color:var(--text3);font-size:0.8rem;border-top:1px solid rgba(255,255,255,0.04)}
+footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+<div class="hero-content">
+<h1>OpenCode Task Ideas</h1>
+<p class="sub">162 posts scraped from X. 20 heavy frontend, 3D, and SaaS tasks you can give to OpenCode + MiniMax M3. Every prompt is copy-ready.</p>
+<div class="stats">
+<div class="stat"><div class="n">162</div><div class="l">Posts Scraped</div></div>
+<div class="stat"><div class="n">20</div><div class="l">Task Ideas</div></div>
+<div class="stat"><div class="n">5</div><div class="l">Categories</div></div>
+<div class="stat"><div class="n">M3</div><div class="l">MiniMax Free</div></div>
+</div>
+</div>
+</div>
+
+<nav>
+<a href="#3d">3D Worlds</a>
+<a href="#landing">Landing Pages</a>
+<a href="#saas">Full SaaS</a>
+<a href="#animation">Animation</a>
+<a href="#creative">Creative/Experimental</a>
+</nav>
+
+<!-- 3D WORLDS -->
+<section id="3d">
+<div class="reveal">
+<h2>🌍 3D Worlds & Experiences</h2>
+<p class="sub2">Cinematic 3D environments, interactive scenes, and WebGL-powered experiences. These are the heaviest frontend tasks — the kind that blow up on X.</p>
+</div>
+
+<div class="card reveal">
+<span class="badge badge-hot">🔥 Trending on X</span>
+<h3>🏝️ Cinematic 3D Tropical Beach Island</h3>
+<p>Full realtime 3D tropical environment rendered in browser. Palm trees, ocean water, sunset lighting. NOT a website — a standalone 3D world.</p>
+<div class="tags">
+<span class="tag tag-cyan">Three.js</span>
+<span class="tag tag-cyan">React Three Fiber</span>
+<span class="tag tag-purple">Drei</span>
+<span class="tag tag-green">Procedural</span>
+</div>
+<div class="difficulty diff-5">⭐⭐⭐⭐⭐ Extreme</div>
+<div class="prompt-box" onclick="copyPrompt(this)">Create a cinematic realtime 3D tropical beach island environment using React, TypeScript, Three.js, React Three Fiber, Drei, and any additional rendering or procedural tools necessary to achieve a premium cinematic result. The experience should NOT look like a website. It should feel like a standalone realtime 3D tropical world rendered directly in the browser. The main focus must be: tropical beaches, dense palm trees, crystal-clear ocean water, warm sunset lighting. Include procedural terrain, animated water shaders with reflections, volumetric fog, particle-based fireflies, day/night cycle, and ambient soundscape. Add a minimal HUD overlay with location name and time of day. Make it interactive — click to teleport between locations. Must run at 60fps.</div>
+<div class="source">Inspired by <a href="https://x.com/Maximus_W3" target="_blank">@Maximus_W3</a> on X</div>
+</div>
+
+<div class="card reveal">
+<span class="badge badge-new">✨ MiniMax M3 Tested</span>
+<h3>🏠 Premium Isometric 3D Cozy Room</h3>
+<p>Full interactive 3D room with working equipment, HUD UI, and atmospheric lighting. One prompt, all Three.js, no external assets.</p>
+<div class="tags">
+<span class="tag tag-cyan">Three.js</span>
+<span class="tag tag-purple">Isometric</span>
+<span class="tag tag-yellow">Interactive</span>
+</div>
+<div class="difficulty diff-4">⭐⭐⭐⭐ Hard</div>
+<div class="prompt-box" onclick="copyPrompt(this)">Build a premium isometric 3D cozy room using React + Three.js + React Three Fiber. No external 3D assets — everything must be procedurally generated with code. Include: a working desk with a glowing monitor that shows actual content, a bookshelf with individual books you can click, a window with animated rain outside, a cat that walks around the room, ambient lighting that changes based on time of day, floating dust particles, and a HUD overlay showing room temperature and time. Add smooth camera orbit controls and click-to-interact on objects. Style: soft pastel colors, ambient occlusion, depth of field blur.</div>
+<div class="source">Inspired by <a href="https://x.com/chetaslua" target="_blank">@chetaslua</a> who tested MiniMax M3 with this exact task</div>
+</div>
+
+<div class="card reveal">
+<h3>🧠 3D Neural Network Visualization</h3>
+<p>Interactive visualization of a neural network where each node is a 3D sphere, connections are animated light beams, and you can watch data flow through layers in real-time.</p>
+<div class="tags">
+<span class="tag tag-cyan">Three.js</span>
+<span class="tag tag-purple">WebGL Shaders</span>
+<span class="tag tag-green">Data Viz</span>
+</div>
+<div class="difficulty diff-4">⭐⭐⭐⭐ Hard</div>
+<div class="prompt-box" onclick="copyPrompt(this)">Create an interactive 3D neural network visualization using React + Three.js + React Three Fiber. The network should have 5 layers (input → hidden → hidden → hidden → output) with 8-12 nodes per layer. Each node is a glowing sphere with a pulsing animation. Connections between layers are animated light beams that show data flowing through (particles moving along paths). Add: hover to highlight a neuron and its connections, click to trigger a forward pass animation, sidebar showing layer info and activation values, custom GLSL shaders for the glow effects, and smooth camera transitions. Dark background with subtle grid. Style it like a sci-fi movie interface.</div>
+<div class="source">Inspired by <a href="https://x.com/lortbyron" target="_blank">@lortbyron</a> who built a 3D interactive landing page with neural structures</div>
+</div>
+
+<div class="card reveal">
+<h3>🌊 Liquid Metal WebGL Shader Experience</h3>
+<p>Full-page immersive experience with liquid-metal shaders, caustics, and raymarching. Not a website — pure visual art in the browser.</p>
+<div class="tags">
+<span class="tag tag-cyan">GLSL Shaders</span>
+<span class="tag tag-purple">Raymarching</span>
+<span class="tag tag-red">Expert</span>
+</div>
+<div class="difficulty diff-5">⭐⭐⭐⭐⭐ Extreme</div>
+<div class="prompt-box" onclick="copyPrompt(this)">Build a full-page immersive WebGL shader experience using React + Three.js. The screen is filled with a liquid-metal material that reacts to mouse movement — ripples, reflections, and distortion. Include: custom GLSL vertex and fragment shaders for the liquid metal effect, caustic light patterns on the surface, raymarched volumetric fog in the background, audio reactivity (use Web Audio API to analyze microphone input and deform the surface with sound), a minimal UI overlay with sliders to adjust viscosity, reflectivity, and color. Background transitions between deep ocean blue, molten gold, and chrome silver. Must maintain 60fps. This is a creative coding art piece, not a typical website.</div>
+<div class="source">Inspired by <a href="https://x.com/chanducore" target="_blank">@chanducore</a> who documented Kimi K2.6 building liquid-metal WebGL shaders</div>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- LANDING PAGES -->
+<section id="landing">
+<div class="reveal">
+<h2>🚀 Premium Landing Pages</h2>
+<p class="sub2">The kind of landing pages that get 10K+ likes on X. Cinematic, animated, and production-ready.</p>
+</div>
+
+<div class="card reveal">
+<span class="badge badge-hot">🔥 35% More Engagement</span>
+<h3>⚡ Dark Portfolio Landing — GSAP + Framer Motion</h3>
+<p>Single-page dark portfolio with scroll-driven video background, glassmorphism, and cinematic typography. The exact prompt that went viral on X.</p>
+<div class="tags">
+<span class="tag tag-cyan">React + Vite</span>
+<span class="tag tag-purple">GSAP</span>
+<span class="tag tag-green">Framer Motion</span>
+<span class="tag tag-yellow">hls.js</span>
+</div>
+<div class="difficulty diff-3">⭐⭐⭐ Medium-Hard</div>
+<div class="prompt-box" onclick="copyPrompt(this)">Build a single-page dark portfolio landing page using React + Vite + Tailwind CSS + TypeScript + GSAP + Framer Motion. Global design: Google Fonts Inter (300-700) and Instrument Serif (italic 400). CSS variables: --bg: #050505, --accent: #00d4ff, --text: #e2e8f0. Sections: Hero with scroll-driven video background (use a placeholder video URL), parallax text reveal, and animated gradient CTA button. About section with split layout — text left, animated image right with hover tilt effect. Projects grid with 6 items, each with hover-zoom image preview, category tags, and staggered GSAP entrance. Skills section with animated progress bars that fill on scroll. Contact section with glassmorphism form. Footer with social links. All sections animate in with GSAP ScrollTrigger. Mobile responsive with hamburger menu. Loading screen with animated logo that fades out.</div>
+<div class="source">From <a href="https://x.com/viktoroddy" target="_blank">@viktoroddy</a> who shared the exact prompt</div>
+</div>
+
+<div class="card reveal">
+<h3>👗 VESPERA — Ultra-Luxury Fashion Brand</h3>
+<p>Single-file HTML landing page for a luxury fashion brand. Cinematic, dark, ultra-premium. Deep obsidian black with metallic gold accents.</p>
+<div class="tags">
+<span class="tag tag-cyan">Single HTML File</span>
+<span class="tag tag-purple">Luxury</span>
+<span class="tag tag-yellow">CSS Animation</span>
+</div>
+<div class="difficulty diff-3">⭐⭐⭐ Medium</div>
+<div class="prompt-box" onclick="copyPrompt(this)">Create a complete, single-file HTML landing page for the ultra-luxury clothing designer brand VESPERA. Brand: Name VESPERA, Tagline "Where Light Meets Legacy". Aesthetic: Cinematic, dark, ultra-premium luxury fashion. Deep obsidian black (#050505), rich metallic gold (#d4af77), warm off-white text, and subtle deep burgundy accents. Think timeless elegance with futuristic minimalism — sculptural silhouettes, cashmere, silk, Italian craftsmanship. Sections: Hero with full-screen background image placeholder and animated gold text reveal. Collection showcase with 4 items in a horizontal scroll gallery. About the Maison with elegant typography. Atelier section with video placeholder. Contact/newsletter with gold-bordered form. All animations smooth and luxurious — slow fades, gentle parallax, no jarring movements. Include CSS-only animations for text reveals and hover effects.</div>
+<div class="source">From <a href="https://x.com/adsilva264" target="_blank">@adsilva264</a> who shared the VESPERA prompt</div>
+</div>
+
+<div class="card reveal">
+<h3>⚽ WISA — Premium Sports Organization</h3>
+<p>Scroll-driven video background, 3 content sections, glassmorphism footer. The exact prompt for a premium football/soccer organization.</p>
+<div class="tags">
+<span class="tag tag-cyan">React 19</span>
+<span class="tag tag-purple">Tailwind v4</span>
+<span class="tag tag-green">GSAP</span>
+</div>
+<div class="difficulty diff-3">⭐⭐⭐ Medium</div>
+<div class="prompt-box" onclick="copyPrompt(this)">Create a React + Vite + Tailwind CSS v4 landing page for WISA — a premium football/soccer organization website. The page has a scroll-driven video background, 3 content sections, and a glassmorphism footer. Use ONLY these dependencies: react 19, motion (framer-motion v12+), gsap, lucide-react, tailwindcss v4 with @tailwindcss/vite plugin. Hero: full-screen video background with overlay, animated WISA logo, tagline "The Beautiful Game, Elevated", and CTA button. Section 1: Featured Players — 3 player cards with stats, hover-rotate 3D effect. Section 2: Upcoming Matches — timeline layout with team logos, dates, and countdown timers. Section 3: Membership Tiers — 3 pricing cards (Fan $0, Member $29, VIP $99). Footer: glassmorphism with social links and newsletter. All scroll-triggered GSAP animations. Mobile responsive.</div>
+<div class="source">From <a href="https://x.com/viktoroddy" target="_blank">@viktoroddy</a></div>
+</div>
+
+<div class="card reveal">
+<h3>💊 Nova Notes — Health Tech Landing</h3>
+<p>React + Tailwind + Three.js landing page for a health/notes product. Clean, modern, with 3D elements.</p>
+<div class="tags">
+<span class="tag tag-cyan">React</span>
+<span class="tag tag-cyan">Three.js</span>
+<span class="tag tag-purple">Health Tech</span>
+</div>
+<div class="difficulty diff-3">⭐⭐⭐ Medium</div>
+<div class="prompt-box" onclick="copyPrompt(this)">Build a landing page for "Nova Notes" — an AI-powered health journal product. Tech: React + Vite + Tailwind CSS + Three.js. Design: Clean white (#fafafa) background with soft purple (#8b5cf6) and mint green (#10b981) accents. Hero: 3D floating brain/neuron mesh that slowly rotates, with animated text "Your Health, Beautifully Organized". Features section: 4 cards with icons (AI Analysis, Smart Reminders, Doctor Reports, Privacy First). How It Works: 3-step vertical timeline with animated dots. Pricing: Free / Pro $9.99 / Team $29.99. Testimonials with avatar carousel. CTA section with email capture. The 3D brain should react to mouse movement. Smooth scroll animations throughout. Mobile responsive.</div>
+<div class="source">Inspired by <a href="https://x.com/donaldmunyuki" target="_blank">@donaldmunyuki</a></div>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FULL SAAS -->
+<section id="saas">
+<div class="reveal">
+<h2>💼 Full SaaS Applications</h2>
+<p class="sub2">Complete SaaS products with auth, dashboard, billing, and backend. The heaviest tasks you can give an AI coding agent.</p>
+</div>
+
+<div class="card reveal">
+<span class="badge badge-hot">🔥 From X</span>
+<h3>📋 AI Meeting Notes — Full SaaS</h3>
+<p>Landing page + auth + dashboard + billing + Supabase backend. The exact prompt that went viral on X.</p>
+<div class="tags">
+<span class="tag tag-cyan">Full Stack</span>
+<span class="tag tag-purple">Supabase</span>
+<span class="tag tag-green">Auth</span>
+<span class="tag tag-yellow">Billing</span>
+</div>
+<div class="difficulty diff-5">⭐⭐⭐⭐⭐ Extreme</div>
+<div class="prompt-box" onclick="copyPrompt(this)">Build a modern SaaS app for an AI meeting notes product with a landing page, authentication flow, dashboard, billing integration, and Supabase backend. Set up the database structure, connect the required tools, and prepare the app for deployment. Tech stack: Next.js 14 + TypeScript + Tailwind CSS + Supabase (auth + database) + Stripe (billing). Landing page: Hero with animated headline "AI-Powered Meeting Notes", feature grid, pricing table (Free/Pro/Enterprise), testimonials, CTA. Auth: Email/password + Google OAuth via Supabase Auth. Dashboard: Sidebar nav, recent meetings list, search bar, meeting detail view with transcript, summary, action items. Billing: Stripe Checkout for Pro/Enterprise, webhook handler for subscription management. Database: meetings table, users table, subscriptions table with proper RLS policies. Include proper error handling, loading states, and responsive design.</div>
+<div class="source">From <a href="https://x.com/JaynitMakwana" target="_blank">@JaynitMakwana</a> who shared this exact prompt</div>
+</div>
+
+<div class="card reveal">
+<h3>📞 NeverMiss AI — Receptionist SaaS</h3>
+<p>AI receptionist, missed-call recovery, and lead conversion platform. Full B2B SaaS with everything.</p>
+<div class="tags">
+<span class="tag tag-cyan">B2B SaaS</span>
+<span class="tag tag-purple">AI Voice</span>
+<span class="tag tag-green">Lead Gen</span>
+<span class="tag tag-yellow">Multi-page</span>
+</div>
+<div class="difficulty diff-5">⭐⭐⭐⭐⭐ Extreme</div>
+<div class="prompt-box" onclick="copyPrompt(this)">Build a sellable B2B SaaS company called NeverMiss AI. NeverMiss AI is an AI receptionist, missed-call recovery, and lead conversion platform for local service businesses. The product answers inbound calls, recovers missed calls, and converts leads 24/7. Tech: Next.js 14 + TypeScript + Tailwind + Prisma + PostgreSQL + NextAuth + Stripe. Pages: Landing page with demo call feature, pricing (Starter $49/mo, Growth $149/mo, Enterprise custom), case studies, blog. Dashboard: Call analytics (total calls, answered, missed, converted), call transcripts with AI summary, lead pipeline (new → contacted → qualified → converted), team management, billing portal. Include: responsive design, dark/light mode toggle, proper SEO meta tags, loading skeletons, error boundaries, and a settings page for business hours and greeting customization.</div>
+<div class="source">From <a href="https://x.com/IamEmily2050" target="_blank">@IamEmily2050</a> who shared the full NeverMiss AI prompt</div>
+</div>
+
+<div class="card reveal">
+<h3>📊 AI Revenue Dashboard — Stripe Analytics</h3>
+<p>Connect to Stripe, show MRR, churn, cohort analysis. A micro-SaaS for SaaS founders to track revenue.</p>
+<div class="tags">
+<span class="tag tag-cyan">Stripe API</span>
+<span class="tag tag-purple">Charts</span>
+<span class="tag tag-green">SaaS Metrics</span>
+</div>
+<div class="difficulty diff-4">⭐⭐⭐⭐ Hard</div>
+<div class="prompt-box" onclick="copyPrompt(this)">Build a SaaS revenue analytics dashboard called "RevenuePulse". Tech: React + Vite + TypeScript + Tailwind CSS + Recharts + Zustand. Mock Stripe API data (don't connect real Stripe). Dashboard with: MRR/ARR cards with trend arrows, MRR movement chart (new, expansion, contraction, churn) as stacked area chart, revenue by plan pie chart, cohort retention heatmap, churn rate line chart, top customers table, monthly comparison bar chart. Sidebar: Dashboard, Customers, Revenue, Churn, Settings. Include: date range picker (7d, 30d, 90d, 1y), dark mode, responsive layout, loading skeletons, animated number counters, and export to CSV button. Use mock data that tells a realistic story (growth with some churn). Make it look like a real product, not a demo.</div>
+<div class="source">Inspired by Baremetrics/ChartMogul — from our SaaS research</div>
+</div>
+
+<div class="card reveal">
+<h3>🎤 AI Voice Agent Dashboard</h3>
+<p>Build an AI voice agent for a company in 5 minutes. Paste URL, scrape everything, build the agent.</p>
+<div class="tags">
+<span class="tag tag-cyan">Voice AI</span>
+<span class="tag tag-purple">Dashboard</span>
+<span class="tag tag-green">Real-time</span>
+</div>
+<div class="difficulty diff-4">⭐⭐⭐⭐ Hard</div>
+<div class="prompt-box" onclick="copyPrompt(this)">Build a dashboard for an AI voice agent platform called "VoxAgent". Tech: React + TypeScript + Tailwind + Framer Motion. Landing page: Hero with animated waveform visualization, "Your AI Receptionist Never Sleeps", feature cards, demo section with simulated call transcript appearing in real-time. Dashboard: Active calls counter (real-time animation), call history table with filters, agent configuration panel (greeting message, business hours, FAQ responses), analytics (calls per hour chart, avg duration, satisfaction score), knowledge base manager (upload docs, URLs to scrape). Include a simulated live call view with audio waveform, transcript appearing word by word, and sentiment indicator. Dark theme with green (#10b981) accents for "active" states.</div>
+<div class="source">Inspired by <a href="https://x.com/aryanXmahajan" target="_blank">@aryanXmahajan</a> who built an AI voice agent demo</div>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ANIMATION -->
+<section id="animation">
+<div class="reveal">
+<h2>🎨 Animation & Motion Design</h2>
+<p class="sub2">Pure motion design showcases. The kind of work that makes people say "wait, this was AI-generated?"</p>
+</div>
+
+<div class="card reveal">
+<h3>✨ 4000+ Confetti Particle Physics</h3>
+<p>Landing page where 4000+ confetti particles move like liquid. Cursor pushes them, they ripple through neighbors, then ooze back. Viscous physics only.</p>
+<div class="tags">
+<span class="tag tag-cyan">Three.js</span>
+<span class="tag tag-purple">React Three Fiber</span>
+<span class="tag tag-green">Framer Motion</span>
+<span class="tag tag-yellow">Physics</span>
+</div>
+<div class="difficulty diff-4">⭐⭐⭐⭐ Hard</div>
+<div class="prompt-box" onclick="copyPrompt(this)">Build a landing page where 4000+ confetti particles move like liquid. The cursor pushes them, they ripple through neighbors, then ooze back into place. No springs — viscous physics only. Tech: Next.js + Three.js + React Three Fiber + Framer Motion. The particles should form a shape (company logo or text) when at rest. When the mouse moves through them, they scatter with fluid dynamics — pushing nearby particles, creating ripple effects, then slowly flowing back. Include: custom viscous physics simulation (no physics library — implement from scratch), instanced mesh rendering for performance, color gradient that shifts based on particle velocity, smooth camera that follows mouse slightly, and a minimal overlay with company name. Must maintain 60fps with 4000+ particles.</div>
+<div class="source">From <a href="https://x.com/adeel7327" target="_blank">@adeel7327</a> who built this exact effect</div>
+</div>
+
+<div class="card reveal">
+<h3>🔥 3D Particle System Editor</h3>
+<p>A tool where you describe a particle effect in natural language and it builds the physics, then exports React components or Three.js scenes.</p>
+<div class="tags">
+<span class="tag tag-cyan">Three.js</span>
+<span class="tag tag-purple">Particle Systems</span>
+<span class="tag tag-green">Code Generator</span>
+</div>
+<div class="difficulty diff-5">⭐⭐⭐⭐⭐ Extreme</div>
+<div class="prompt-box" onclick="copyPrompt(this)">Build a 3D particle system editor where users describe effects in natural language and the tool generates the physics and visuals. Tech: React + Three.js + React Three Fiber + Monaco Editor. Features: Input field where user types descriptions like "fire effect", "cyberpunk energy flow", "cosmic particle explosion", "foggy neon vortex". The system interprets the description and generates appropriate particle physics (velocity, spread, color, lifetime, gravity). Live preview in a 3D viewport with orbit controls. Parameters panel: particle count, speed, spread, color palette, gravity, turbulence, size, opacity. Export button that generates: React component code, Three.js scene code, or standalone HTML. Include preset library with 10 pre-built effects. History panel to undo/redo changes.</div>
+<div class="source">From <a href="https://x.com/aladagberk" target="_blank">@aladagberk</a> who described this exact tool</div>
+</div>
+
+<div class="card reveal">
+<h3>🎬 Scroll-Driven Cinematic Story</h3>
+<p>A long-scroll narrative experience where every section transitions cinematically — text reveals, image parallax, 3D elements that transform as you scroll.</p>
+<div class="tags">
+<span class="tag tag-cyan">GSAP ScrollTrigger</span>
+<span class="tag tag-purple">Framer Motion</span>
+<span class="tag tag-yellow">Storytelling</span>
+</div>
+<div class="difficulty diff-3">⭐⭐⭐ Medium</div>
+<div class="prompt-box" onclick="copyPrompt(this)">Build a scroll-driven cinematic storytelling experience for a fictional space exploration company called "ASTRA". Tech: React + Vite + Tailwind + GSAP ScrollTrigger + Framer Motion. The page is 7 sections that transition cinematically as you scroll: 1. Hero — "We Explore Beyond" with star field background, text reveals letter by letter. 2. Mission — parallax image of Earth from space, text slides in from left. 3. Timeline — horizontal scroll section showing mission milestones (2024-2030) with animated connecting lines. 4. Technology — 3 cards with hover-reveal technical diagrams. 5. Team — grid of team members with hover-expand bios. 6. Stats — animated counters (12 Missions, 47 Crew Members, 2.4M km Traveled). 7. Join Us — CTA with parallax background. Every section transition should feel cinematic — fade, scale, blur, color shifts. Use GSAP ScrollTrigger for scroll-linked animations. Smooth scrolling enforced. Pin sections while animating. Mobile responsive.</div>
+<div class="source">Inspired by multiple X creators doing scroll-driven narratives</div>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CREATIVE -->
+<section id="creative">
+<div class="reveal">
+<h2>🧪 Creative & Experimental</h2>
+<p class="sub2">Weird, wild, boundary-pushing builds. The ones that make engineers say "how is this running in a browser?"</p>
+</div>
+
+<div class="card reveal">
+<h3>🎮 Mini Golf — 3D Browser Game</h3>
+<p>Complete mini golf game with 3D course, physics, and scoring. Built entirely in the browser with Three.js.</p>
+<div class="tags">
+<span class="tag tag-cyan">Three.js</span>
+<span class="tag tag-purple">Game</span>
+<span class="tag tag-green">Physics</span>
+</div>
+<div class="difficulty diff-4">⭐⭐⭐⭐ Hard</div>
+<div class="prompt-box" onclick="copyPrompt(this)">Build a complete 3D mini golf game in the browser. Tech: React + Three.js + React Three Fiber + Cannon.js (physics). Features: 5 unique holes with different obstacles (ramps, tunnels, windmills, water hazards, bumpers). Mouse-drag to aim and set power (like Angry Birds slingshot). Ball physics with realistic rolling, bouncing, and friction. Stroke counter and par tracking. Camera follows ball with smooth lerp. Each hole has a par score (par 2-4). Victory animation when ball goes in hole. Course select screen with preview thumbnails. Sound effects (ball hit, hole-in-one, water splash). Leaderboard with localStorage persistence. Dark theme with neon glow effects on obstacles. Smooth 60fps gameplay. Mobile touch controls.</div>
+<div class="source">Creative build — trending in AI coding communities</div>
+</div>
+
+<div class="card reveal">
+<h3>🌌 Mars Rover Simulator</h3>
+<p>3D Mars terrain with a controllable rover. Procedural terrain, dust particles, and a HUD showing telemetry data.</p>
+<div class="tags">
+<span class="tag tag-cyan">Three.js</span>
+<span class="tag tag-purple">Procedural</span>
+<span class="tag tag-yellow">Simulation</span>
+</div>
+<div class="difficulty diff-5">⭐⭐⭐⭐⭐ Extreme</div>
+<div class="prompt-box" onclick="copyPrompt(this)">Build a 3D Mars Rover Simulator in the browser. Tech: React + Three.js + React Three Fiber + TypeScript. Features: Procedural Mars terrain using Perlin noise with realistic red/orange coloring. Controllable rover (WASD or arrow keys) with tank-style steering and suspension animation. Dust particles that kick up when rover moves. Day/night cycle with Mars sunset (blue sunset). HUD overlay showing: coordinates, speed, battery level, temperature, signal strength, sol counter. Camera modes: follow cam, orbit cam, first-person rover cam. Scientific instruments panel (spectrometer readings as random data). Minimap in corner. Rock samples that can be collected (click to pick up). Ambient Mars wind sound. The terrain should have craters, rocks, and elevation changes. Performance: must maintain 60fps.</div>
+<div class="source">Inspired by <a href="https://x.com/heynavtoor" target="_blank">@heynavtoor</a> who mentioned Opus 4.8 building a Mars rover simulator</div>
+</div>
+
+<div class="card reveal">
+<h3>🎵 Music Visualizer — Audio Reactive 3D</h3>
+<p>3D audio visualizer that reacts to music in real-time. Upload any song and watch the visuals dance.</p>
+<div class="tags">
+<span class="tag tag-cyan">Web Audio API</span>
+<span class="tag tag-purple">Three.js</span>
+<span class="tag tag-green">Shaders</span>
+</div>
+<div class="difficulty diff-4">⭐⭐⭐⭐ Hard</div>
+<div class="prompt-box" onclick="copyPrompt(this)">Build a 3D music visualizer that reacts to audio in real-time. Tech: React + Three.js + React Three Fiber + Web Audio API. Features: File upload for any audio format. 3D visualization modes (switchable): 1) Circular bars — frequency bars arranged in a circle that pulse with the beat. 2) Particle galaxy — particles that form different shapes based on frequency ranges. 3) Terrain waves — a mesh plane that deforms based on audio waveform. 4) Fractal tree — branching structure that grows with volume. Beat detection for flash effects. Color palette that shifts based on frequency (bass = warm, treble = cool). Audio controls: play, pause, volume, seek. Mode switcher with smooth transitions. Fullscreen mode. Microphone input option (react to live audio). Must maintain 60fps with real-time audio analysis. Dark background with glowing elements.</div>
+<div class="source">Creative coding trend on X — audio-reactive visuals</div>
+</div>
+
+<div class="card reveal">
+<h3>🌐 Ecosystem Simulator</h3>
+<p>Simulated ecosystem with creatures that eat, reproduce, and evolve. Watch natural selection happen in real-time.</p>
+<div class="tags">
+<span class="tag tag-cyan">Canvas 2D</span>
+<span class="tag tag-purple">Simulation</span>
+<span class="tag tag-green">AI Agents</span>
+</div>
+<div class="difficulty diff-4">⭐⭐⭐⭐ Hard</div>
+<div class="prompt-box" onclick="copyPrompt(this)">Build an ecosystem simulator where creatures eat, reproduce, and evolve in real-time. Tech: React + Canvas 2D + TypeScript. Features: World grid with grass that grows over time. Creatures (dots with different colors/sizes) that have genes: speed, size, sense range, diet (herbivore/carnivore). Creatures wander, eat grass or other creatures, gain energy, and reproduce when they have enough energy. Offspring inherit genes with small mutations. Natural selection emerges — fast creatures survive better, etc. Visualization: zoom/pan the world, click a creature to see its stats and family tree. Statistics panel: population graph over time, gene distribution charts, species count. Controls: speed slider, add food, add creatures, pause/play. Generational counter. Predator/prey dynamics (boom/bust cycles). Make it mesmerizing to watch — smooth animations, trails behind creatures, death/particle effects.</div>
+<div class="source">Inspired by <a href="https://x.com/heynavtoor" target="_blank">@heynavtoor</a> who mentioned Opus building an ecosystem simulator</div>
+</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BONUS: X RESEARCH STATS -->
+<section>
+<div class="reveal">
+<h2>📊 X Research Stats</h2>
+<p class="sub2">What we found scraping 162 posts from X about AI coding, frontend tasks, and OpenCode.</p>
+</div>
+
+<div class="three-col reveal">
+<div class="card">
+<h3>🔥 Trending Topics</h3>
+<ul>
+<li>MiniMax M3 just dropped — huge buzz</li>
+<li>3D landing pages are the new flex</li>
+<li>"One prompt, full website" is the meta</li>
+<li>Opus 4.8 building Mars rovers & ecosystems</li>
+<li>Everyone hates "same purple gradient" AI UIs</li>
+</ul>
+</div>
+<div class="card">
+<h3>🛠️ Most Used Tech Stacks</h3>
+<ul>
+<li>React + Vite + TypeScript (dominant)</li>
+<li>Three.js + React Three Fiber + Drei</li>
+<li>Tailwind CSS v4</li>
+<li>GSAP + Framer Motion</li>
+<li>Next.js for full-stack SaaS</li>
+</ul>
+</div>
+<div class="card">
+<h3>💡 Key Insights</h3>
+<ul>
+<li>Quality > quantity (unique design > features)</li>
+<li>Procedural > external 3D assets</li>
+<li>Scroll animations are table stakes</li>
+<li>Dark theme is the default</li>
+<li>Mobile responsive is non-negotiable</li>
+</ul>
+</div>
+</div>
+</section>
+
+<footer>
+<p>Built with 🔥 — Scraped 162 posts from X using <strong>bird.fast</strong> CLI</p>
+<p style="margin-top:0.5rem">All prompts are copy-ready for <strong>OpenCode</strong> + <strong>MiniMax M3 Free</strong></p>
+<p style="margin-top:0.5rem">Sources: <a href="https://x.com">X/Twitter</a> · <a href="https://bird.fast">bird.fast</a> · <a href="https://opencode.ai">OpenCode</a></p>
+</footer>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver((entries) => {
+entries.forEach(e => {if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Copy prompt
+function copyPrompt(el) {
+const text = el.textContent.replace('📋 Click to copy','').replace('✅ Copied!','').trim();
+navigator.clipboard.writeText(text).then(() => {
+el.classList.add('copied');
+setTimeout(() => el.classList.remove('copied'), 2000);
+});
+}
+</script>
+</body>
+</html>
